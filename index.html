@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBL Super Six – Scoreboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="logo">BBL SUPER SIX</div>
+    <div class="topbar-btns">
+      <button class="btn sf" onclick="openTV()">📺 TV Mode</button>
+      <button class="btn or" onclick="saveMatch()">💾 Save Match</button>
+      <button class="btn sf" onclick="exportMatchPDF()">📄 Match PDF</button>
+      <button class="btn sf" onclick="exportSeasonPDF()">📋 Season PDF</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nb active" onclick="showPanel('scoreboard', this)">SCOREBOARD</button>
+    <button class="nb" onclick="showPanel('players', this)">PLAYERS</button>
+    <button class="nb" onclick="showPanel('league', this)">LEAGUE TABLE</button>
+    <button class="nb" onclick="showPanel('fixtures', this)">FIXTURES</button>
+    <button class="nb" onclick="showPanel('history', this)">HISTORY</button>
+    <button class="nb" onclick="showPanel('analytics', this)">ANALYTICS</button>
+    <button class="nb" onclick="showPanel('setup', this)">SETUP</button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: SCOREBOARD                      -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-scoreboard" class="panel active">
+
+    <!-- Sponsor Ticker -->
+    <div class="sponsor-bar">
+      <div class="sponsor-track" id="sponsorTrack"></div>
+    </div>
+
+    <!-- Game Clock -->
+    <div class="card clock-card">
+      <div class="card-label">GAME CLOCK</div>
+      <div class="clock-display" id="clockDisplay">10:00</div>
+      <div class="clock-btns">
+        <button class="cb green" onclick="startClock()">▶ START</button>
+        <button class="cb red"   onclick="stopClock()">■ STOP</button>
+        <button class="cb orange" onclick="resetClock()">↺ RESET</button>
+        <button class="cb" onclick="resetClock(8)">8 min</button>
+        <button class="cb" onclick="resetClock(10)">10 min</button>
+      </div>
+    </div>
+
+    <!-- Quarter Selector -->
+    <div class="quarter-row">
+      <span class="q-label">QUARTER:</span>
+      <button class="qb active" id="qb1" onclick="setQuarter(1)">Q1</button>
+      <button class="qb"        id="qb2" onclick="setQuarter(2)">Q2</button>
+      <button class="qb"        id="qb3" onclick="setQuarter(3)">Q3</button>
+      <button class="qb"        id="qb4" onclick="setQuarter(4)">Q4</button>
+      <button class="qb wide"   id="qb5" onclick="setQuarter(5)">OT</button>
+    </div>
+
+    <!-- Score Area -->
+    <div class="score-main">
+
+      <!-- Team A -->
+      <div class="team-score-panel">
+        <div class="team-name" id="teamNameA">LIONS</div>
+        <div class="score-num" id="scoreA">0</div>
+        <div class="score-btns">
+          <button class="sb p1" onclick="addScore('A', 1)">+1</button>
+          <button class="sb p2" onclick="addScore('A', 2)">+2</button>
+          <button class="sb p3" onclick="addScore('A', 3)">+3</button>
+        </div>
+        <button class="sb minus full-w" onclick="addScore('A', -1)">— CORRECT</button>
+        <div class="foul-row">
+          <span class="foul-label">FOULS:</span>
+          <span class="foul-num" id="foulsA">0</span>
+          <div class="foul-btns">
+            <button class="foul-adj" onclick="addFoul('A', 1)">+</button>
+            <button class="foul-adj" onclick="addFoul('A', -1)">−</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: VS + Shot Clock -->
+      <div class="score-center">
+        <div class="vs-text">VS</div>
+        <div class="shot-clock-box">
+          <div class="shot-label">SHOT CLOCK</div>
+          <div class="shot-num" id="shotDisplay">24</div>
+          <div class="shot-btns">
+            <button class="cb" onclick="startShot()">▶</button>
+            <button class="cb" onclick="resetShot()">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team B -->
+      <div class="team-score-panel">
+        <div class="team-name" id="teamNameB">TIGERS</div>
+        <div class="score-num" id="scoreB">0</div>
+        <div class="score-btns">
+          <button class="sb p1" onclick="addScore('B', 1)">+1</button>
+          <button class="sb p2" onclick="addScore('B', 2)">+2</button>
+          <button class="sb p3" onclick="addScore('B', 3)">+3</button>
+        </div>
+        <button class="sb minus full-w" onclick="addScore('B', -1)">— CORRECT</button>
+        <div class="foul-row">
+          <span class="foul-label">FOULS:</span>
+          <span class="foul-num" id="foulsB">0</span>
+          <div class="foul-btns">
+            <button class="foul-adj" onclick="addFoul('B', 1)">+</button>
+            <button class="foul-adj" onclick="addFoul('B', -1)">−</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Nav -->
+    <div class="card flex-row center-row">
+      <button class="btn sf" onclick="showPanel('league', document.querySelectorAll('.nb')[2])">📊 League Table</button>
+      <button class="btn sf" onclick="showPanel('fixtures', document.querySelectorAll('.nb')[3])">📅 Fixtures</button>
+      <button class="btn or" onclick="openTV()">📺 Open TV Display</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: PLAYERS                         -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-players" class="panel">
+    <div class="tabs">
+      <button class="tab active" onclick="switchPlayerTeam('A', this)">TEAM A: <span id="tabTeamA">LIONS</span></button>
+      <button class="tab"        onclick="switchPlayerTeam('B', this)">TEAM B: <span id="tabTeamB">TIGERS</span></button>
+    </div>
+
+    <div class="flex-row" style="margin-bottom:12px">
+      <input class="ti w50" id="playerNum"  type="number" min="0" max="99" placeholder="#">
+      <input class="ti flex1" id="playerName" placeholder="Player name...">
+      <button class="btn or" onclick="addPlayer()">+ ADD</button>
+    </div>
+
+    <div id="playerTableContainer"></div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="sec-title sm">GAME MVP</div>
+      <div id="mvpDisplay" class="muted-text">Stats will show MVP after players score.</div>
+    </div>
+
+    <div class="flex-row" style="margin-top:10px">
+      <button class="btn sf" onclick="exportStats()">📋 Export Stats</button>
+      <button class="btn sf" onclick="clearStats()">🗑 Clear Stats</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: LEAGUE TABLE                    -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-league" class="panel">
+    <div class="sec-title">LEAGUE TABLE</div>
+    <div class="card table-wrap">
+      <table class="data-table" id="leagueTable">
+        <thead>
+          <tr>
+            <th class="w36">RNK</th>
+            <th>TEAM</th>
+            <th class="w30">P</th>
+            <th class="w30">W</th>
+            <th class="w30">L</th>
+            <th class="w40">PF</th>
+            <th class="w40">PA</th>
+            <th class="w44">DIFF</th>
+            <th class="w40">PTS</th>
+          </tr>
+        </thead>
+        <tbody id="leagueTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: FIXTURES                        -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-fixtures" class="panel">
+    <div class="sec-title">FIXTURES</div>
+
+    <div class="card">
+      <div class="card-label">GENERATE FIXTURES</div>
+      <div class="gen-grid">
+        <div class="fg">
+          <label class="fl">Start Date</label>
+          <input class="fi" id="fxStart" type="date">
+        </div>
+        <div class="fg">
+          <label class="fl">Days Between Games</label>
+          <input class="fi" id="fxGap" type="number" value="7" min="1" max="30">
+        </div>
+        <div class="fg">
+          <label class="fl">Default Venue</label>
+          <input class="fi" id="fxVenue" placeholder="Main Arena">
+        </div>
+        <div class="fg">
+          <label class="fl">Format</label>
+          <select class="fi" id="fxFormat">
+            <option value="single">Single Round Robin</option>
+            <option value="double">Double Round Robin</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex-row" style="margin-top:10px">
+        <button class="btn or" onclick="generateFixtures()">⚡ Generate Fixtures</button>
+        <button class="btn red-btn" onclick="clearFixtures()">🗑 Clear All</button>
+      </div>
+    </div>
+
+    <div id="fixturesContainer"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: HISTORY                         -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-history" class="panel">
+    <div class="sec-title">MATCH HISTORY</div>
+    <div id="historyContainer">
+      <div class="empty-state">No matches saved yet.<br>Complete a game and tap Save Match.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: ANALYTICS                       -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-analytics" class="panel">
+    <div class="sec-title">Analytics Dashboard</div>
+
+    <!-- Summary cards -->
+    <div id="analyticsSummary"></div>
+
+    <!-- Team Performance -->
+    <div class="card">
+      <div class="card-label">Points For vs Points Against — All Teams</div>
+      <div class="chart-wrap"><canvas id="chartTeamPerf"></canvas></div>
+    </div>
+
+    <!-- Win % -->
+    <div class="card">
+      <div class="card-label">Win Percentage by Team</div>
+      <div class="chart-wrap"><canvas id="chartWinLoss"></canvas></div>
+    </div>
+
+    <!-- Point Diff -->
+    <div class="card">
+      <div class="card-label">Point Differential by Team</div>
+      <div class="chart-wrap"><canvas id="chartPointDiff"></canvas></div>
+    </div>
+
+    <!-- Scoring Trend -->
+    <div class="card">
+      <div class="card-label">Season Scoring Trend</div>
+      <div class="chart-wrap"><canvas id="chartScoreTrend"></canvas></div>
+    </div>
+
+    <!-- Top Scorers -->
+    <div class="card">
+      <div class="card-label">Top 10 Scorers — Season Totals</div>
+      <div class="chart-wrap" style="height:320px"><canvas id="chartTopScorers"></canvas></div>
+    </div>
+
+    <div class="flex-row" style="margin-top:4px">
+      <button class="btn or" onclick="exportSeasonPDF()">📋 Export Season PDF</button>
+      <button class="btn sf" onclick="exportMatchPDF()">📄 Export Match PDF</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PANEL: SETUP                           -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="p-setup" class="panel">
+    <div class="sec-title">SETUP</div>
+
+    <!-- Match Settings -->
+    <div class="card">
+      <div class="card-label">CURRENT MATCH</div>
+      <div class="setup-grid">
+        <div class="fg">
+          <label class="fl">Team A Name</label>
+          <input class="fi" id="setupTeamA" value="Lions" oninput="updateTeamNames()">
+        </div>
+        <div class="fg">
+          <label class="fl">Team B Name</label>
+          <input class="fi" id="setupTeamB" value="Tigers" oninput="updateTeamNames()">
+        </div>
+        <div class="fg">
+          <label class="fl">League Name</label>
+          <input class="fi" id="setupLeague" value="BBL Super Six 2025">
+        </div>
+        <div class="fg">
+          <label class="fl">Venue</label>
+          <input class="fi" id="setupVenue" value="Main Arena">
+        </div>
+      </div>
+      <button class="btn or" onclick="applySetup()">Apply Settings</button>
+    </div>
+
+    <!-- Sponsors -->
+    <div class="card">
+      <div class="card-label">SPONSORS</div>
+      <div class="flex-row" style="margin-bottom:10px">
+        <input class="ti flex1" id="sponsorInput" placeholder="Sponsor name...">
+        <button class="btn or" onclick="addSponsor()">+ ADD</button>
+      </div>
+      <div id="sponsorList"></div>
+    </div>
+
+    <!-- League Teams -->
+    <div class="card">
+      <div class="card-label">LEAGUE TEAMS</div>
+      <div class="flex-row" style="margin-bottom:10px">
+        <input class="ti flex1" id="leagueTeamInput" placeholder="Team name...">
+        <button class="btn or" onclick="addLeagueTeam()">+ ADD</button>
+      </div>
+      <div id="leagueTeamList"></div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="card">
+      <div class="card-label">DANGER ZONE</div>
+      <div class="flex-row">
+        <button class="btn red-btn" onclick="resetMatch()">↺ Reset Match</button>
+        <button class="btn red-btn" onclick="clearHistory()">🗑 Clear History</button>
+        <button class="btn red-btn" onclick="clearLeague()">🗑 Reset League</button>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="card">
+      <div class="card-label">ROADMAP — FUTURE UPGRADES</div>
+      <ul class="roadmap-list">
+        <li>📱 Mobile control for referees (phone / tablet)</li>
+        <li>🔴 Live streaming overlays for broadcasts</li>
+        <li>📈 Advanced analytics dashboards</li>
+        <li>🎥 Shot replay / video integration</li>
+        <li>☁️ Cloud sync &amp; multi-venue support</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  TV DISPLAY OVERLAY                     -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="tv-overlay" id="tvOverlay">
+    <button class="tv-close" onclick="closeTV()">✕ CLOSE TV</button>
+    <div class="tv-league" id="tvLeagueName">BBL SUPER SIX 2025</div>
+
+    <div class="tv-score-row">
+      <div class="tv-team">
+        <div class="tv-team-name" id="tvTeamA">LIONS</div>
+        <div class="tv-score" id="tvScoreA">0</div>
+        <div class="tv-fouls" id="tvFoulsA"></div>
+      </div>
+      <div class="tv-vs">VS</div>
+      <div class="tv-team">
+        <div class="tv-team-name" id="tvTeamB">TIGERS</div>
+        <div class="tv-score" id="tvScoreB">0</div>
+        <div class="tv-fouls" id="tvFoulsB"></div>
+      </div>
+    </div>
+
+    <div class="tv-info-row">
+      <div class="tv-info-block">
+        <div class="tv-info-label">QUARTER</div>
+        <div class="tv-info-val" id="tvQuarter">Q1</div>
+      </div>
+      <div class="tv-info-block">
+        <div class="tv-info-label">CLOCK</div>
+        <div class="tv-info-val" id="tvClock">10:00</div>
+      </div>
+      <div class="tv-info-block">
+        <div class="tv-info-label">SHOT CLOCK</div>
+        <div class="tv-info-val red" id="tvShot">24</div>
+      </div>
+    </div>
+
+    <div class="tv-sponsor-bar">
+      <div class="tv-sponsor-track" id="tvSponsorTrack"></div>
+    </div>
+  </div>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="db.js"></script>
+  <script src="fixtures.js"></script>
+  <script src="analytics.js"></script>
+  <script src="pdfexport.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
